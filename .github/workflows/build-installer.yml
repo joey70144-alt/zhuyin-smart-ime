@@ -1,0 +1,32 @@
+name: Build Windows installer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test engine and PIME adapter
+        shell: pwsh
+        run: |
+          Invoke-WebRequest 'https://raw.githubusercontent.com/EasyIME/PIME/v2.0.0-beta6/python/textService.py' -OutFile "$env:RUNNER_TEMP/textService.py"
+          $env:PIME_TEXTSERVICE = "$env:RUNNER_TEMP/textService.py"
+          $env:SMARTZH_LEXICON = "$env:GITHUB_WORKSPACE/smartzhuyin/lexicon.sqlite3"
+          python -m unittest discover -s tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Compile installer
+        shell: pwsh
+        run: |
+          $compiler = "${env:ProgramFiles(x86)}/Inno Setup 6/ISCC.exe"
+          if (!(Test-Path $compiler)) { throw 'Inno Setup 6 compiler missing on runner.' }
+          & $compiler installer/setup.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: SmartZhuyin-Windows-Installer
+          path: dist/SmartZhuyin-0.9.3-setup.exe
+          if-no-files-found: error
+          retention-days: 14

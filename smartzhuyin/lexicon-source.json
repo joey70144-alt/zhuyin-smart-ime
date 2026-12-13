@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/openvanilla/McBopomofo",
+  "commit": "34fad8208fade9b6f99fe9961baaeb007c1f1bc4",
+  "license": "MIT",
+  "files": {
+    "BPMFBase.txt": "0acea11158afb2d4bf6e81729b427c3807c377c9656f6438221ac510ccae29bd",
+    "BPMFMappings.txt": "0972cc95cce2fe50fb933a304305203def87e09361f0f7b9b23195cda7801a78",
+    "phrase.occ": "a58542861974bb1284988e989c1ef3cf28a358a5461ebf57e1b21db916fd3f47",
+    "LICENSE.txt": "72ed32193b0c629def66df63791b2fb125946b593a3251380e6b949488f47b72"
+  },
+  "entries": 173697,
+  "unique_words": 163291,
+  "skipped_invalid_rows": 4,
+  "sqlite_sha256": "ec7c421e3e424b0926ef7390a419aa74698e7bceb3db3b35aca450e5ecd37cd3",
+  "note": "Adapted raw character/phrase reading mappings and occurrence counts; not the official compiled McBopomofo language model. First-symbol-per-syllable index derived from annotated readings.",
+  "initials_format": 1,
+  "initials_rows_indexed": 173695
+}

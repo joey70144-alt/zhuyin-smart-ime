@@ -1,0 +1,11 @@
+{
+  "name": "智慧注音（實驗版）",
+  "version": "0.9.3",
+  "guid": "{B015D695-188F-4DAB-9E48-B47B650B8CF7}",
+  "locale": "zh-Hant-TW",
+  "fallbackLocale": "zh-TW",
+  "icon": "icon.ico",
+  "win8_icon": "icon.ico",
+  "moduleName": "service",
+  "serviceName": "SmartZhuyinService"
+}
