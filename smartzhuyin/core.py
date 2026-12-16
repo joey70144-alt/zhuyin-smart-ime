@@ -212,6 +212,14 @@ def first_complete_prefix(query):
     return None
 
 
+class ClosingConnection(sqlite3.Connection):
+    def __exit__(self, *args):
+        try:
+            return super().__exit__(*args)
+        finally:
+            self.close()
+
+
 class Engine:
     def __init__(self, path=DB, lexicon_path=LEXICON_PATH):
         self.lexicon = Lexicon(lexicon_path)
@@ -224,7 +232,7 @@ class Engine:
                         '(word TEXT NOT NULL, reading TEXT NOT NULL, PRIMARY KEY(word,reading))')
 
     def connect(self):
-        return sqlite3.connect(self.path, timeout=10)
+        return sqlite3.connect(self.path, timeout=10, factory=ClosingConnection)
 
     def records(self):
         with self.connect() as con:

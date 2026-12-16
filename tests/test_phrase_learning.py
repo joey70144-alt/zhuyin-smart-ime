@@ -102,7 +102,7 @@ class PhraseLearningTests(unittest.TestCase):
         self.segment_night_yu()
         target=Path(self.tmp.name)/'ZhuyinSmartIME/learning.sqlite3'
         shutil.copyfile(self.engine.path,target);stamp=target.stat().st_mtime_ns
-        result=subprocess.run([sys.executable,'-I',str(ROOT/'smartzhuyin/learning_status.py')],capture_output=True,text=True)
+        result=subprocess.run([sys.executable,'-I','-X','utf8',str(ROOT/'smartzhuyin/learning_status.py')],capture_output=True,text=True,encoding='utf-8')
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertIn('夜羽：1 次',result.stdout)
         self.assertEqual(target.stat().st_mtime_ns,stamp)
